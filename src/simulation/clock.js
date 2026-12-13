@@ -136,6 +136,7 @@ export function updateClock(dtReal) {
     simState.lockedSlipDeficitMeters = 0;
     simState.strainEnergyFraction = 0;
   }
+  simState.storedStrainVolume = simState.strainEnergyFraction;
 
   // Rupture front radius (km).
   if (phase === 'rupture') {

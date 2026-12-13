@@ -4,6 +4,7 @@
 // solid object. Its label is visible from the first frame of accumulation
 // and remains visible through rupture and release.
 
+import * as THREE from 'three';
 import { simState, FAULT } from '../simulation/clock.js';
 import { makeLabel, makeParamGrid, applyDeformation } from '../scene/meshUtils.js';
 import { MODEL_EXTENT } from './model.js';

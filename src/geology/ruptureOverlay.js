@@ -1,12 +1,13 @@
 // Rupture overlay: a slip-heatmap surface on the megathrust plus a moving
 // rupture-front line. Anchored to the fault plane in the shared frame.
 
+import * as THREE from 'three';
 import { simState, FAULT, RUPTURE_NUCLEATION } from '../simulation/clock.js';
 import { ruptureArrivalFraction, coseismicSlip, PEAK_SLIP_M } from '../simulation/coseismic.js';
 import { makeLabel, makeParamGrid } from '../scene/meshUtils.js';
 import { MODEL_EXTENT } from './model.js';
 import { TRENCH_Z } from './terrain.js';
-import { faultPoint, SIN } from './faultFrame.js';
+import { faultPoint } from './faultFrame.js';
 
 export function buildRuptureOverlay(scene) {
   const group = new THREE.Group();
