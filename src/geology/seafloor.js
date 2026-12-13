@@ -3,6 +3,7 @@
 // seafloor displacement field — the single source of truth for tsunami
 // generation. Recomputed from stored reference geometry each frame.
 
+import * as THREE from 'three';
 import { simState } from '../simulation/clock.js';
 import { seafloorVerticalDisplacement } from '../simulation/deformation.js';
 import { terrainHeightM, TRENCH_Z, COAST_Z } from './terrain.js';
