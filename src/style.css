@@ -1,0 +1,202 @@
+:root {
+  --panel-bg: rgba(16, 24, 32, 0.82);
+  --panel-border: rgba(255, 255, 255, 0.14);
+  --text-main: #e8eef4;
+  --text-dim: #9fb1c1;
+  --accent: #e0a428;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b1420;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-main);
+}
+
+#scene { position: fixed; inset: 0; }
+
+#scene canvas { display: block; }
+
+#ui { position: fixed; inset: 0; pointer-events: none; }
+
+#ui > div { pointer-events: auto; }
+
+#info {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  max-width: 430px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 12px 16px 10px;
+  backdrop-filter: blur(6px);
+}
+
+#info h1 {
+  margin: 0 0 2px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+#info .subtitle {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+#info .disclosure {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+#legend {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 11.5px;
+  backdrop-filter: blur(6px);
+}
+
+#legend h2 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+#legend ul { list-style: none; margin: 0; padding: 0; }
+
+#legend li { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+
+#legend .chip {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  flex: 0 0 auto;
+}
+
+#timeline {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 10px 16px;
+  width: min(720px, calc(100vw - 40px));
+  backdrop-filter: blur(6px);
+}
+
+#timeline button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--panel-border);
+  color: var(--text-main);
+  border-radius: 8px;
+  width: 38px;
+  height: 34px;
+  font-size: 13px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+#timeline button:hover { background: rgba(255, 255, 255, 0.18); }
+
+#playBtn { font-size: 15px; }
+
+#speedBtn { width: 52px; font-weight: 600; }
+
+#timelineInfo {
+  min-width: 210px;
+  line-height: 1.3;
+}
+
+#phaseLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+#dateLabel { font-size: 13px; color: var(--text-main); }
+
+#timeSlider {
+  flex: 1 1 auto;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #2e5d43 0% 36%,
+    #a8341f 36% 50.4%,
+    #20567d 50.4% 84%,
+    #4b3b63 84% 100%
+  );
+}
+
+#timeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f2f6fa;
+  border: 2px solid #0b1420;
+  cursor: pointer;
+}
+
+#timeSlider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f2f6fa;
+  border: 2px solid #0b1420;
+  cursor: pointer;
+}
+
+/* CSS2D geological labels */
+.glabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  background: rgba(10, 18, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.glabel.small { font-size: 10px; font-weight: 400; opacity: 0.9; }
+
+.glabel.strain { border-color: #e8c33a; color: #ffe9a8; }
+
+.glabel.rupture { border-color: #ff7a4d; color: #ffd2bd; }
+
+.glabel.tsunami { border-color: #6fd0ff; color: #d2f0ff; }

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1946 Showa Nankai — Subduction &amp; Tsunami Simulator</title>
+</head>
+<body>
+  <div id="scene"></div>
+
+  <div id="ui">
+    <div id="info">
+      <h1>1946 Showa Nankai Earthquake</h1>
+      <p class="subtitle">Subduction-zone, megathrust &amp; tsunami cycle simulator — Nankai Trough, SW Japan</p>
+      <p class="disclosure">
+        Educational approximation with synthetic bathymetry. Philippine Sea Plate convergence
+        (&asymp;5.5&nbsp;cm/yr) is shown tens of millions of times faster than reality.
+        For visibility: interseismic displacement is amplified &asymp;110&times;, coseismic
+        displacement &asymp;60&times;, vertical scale &times;3. Tsunami amplitudes correspond to the
+        amplified seafloor displacement, not historical water heights. The tsunami model is a
+        simplified depth-averaged shallow-water solver, not a forecast of the 1946 wave.
+      </p>
+    </div>
+
+    <div id="legend">
+      <h2>Model legend</h2>
+      <ul>
+        <li><span class="chip" style="background:#7d8f6b"></span>Overriding continental plate (Amurian)</li>
+        <li><span class="chip" style="background:#3c4f5e"></span>Philippine Sea Plate (oceanic slab)</li>
+        <li><span class="chip" style="background:#c9a227"></span>Locked megathrust / stored elastic strain</li>
+        <li><span class="chip" style="background:#d4552e"></span>Rupture region</li>
+        <li><span class="chip" style="background:#b3543f"></span>Mantle wedge &amp; partial melt</li>
+        <li><span class="chip" style="background:#6e5a4e"></span>Lithospheric mantle</li>
+        <li><span class="chip" style="background:#4a342c"></span>Asthenosphere</li>
+        <li><span class="chip" style="background:#3f86b0"></span>Tsunami water</li>
+      </ul>
+    </div>
+
+    <div id="timeline">
+      <button id="playBtn" title="Play / pause" aria-label="Play or pause">&#9654;</button>
+      <div id="timelineInfo">
+        <div id="phaseLabel">BEFORE — interseismic</div>
+        <div id="dateLabel">January 1900</div>
+      </div>
+      <input id="timeSlider" type="range" min="0" max="1250" value="0" step="1" />
+      <button id="speedBtn" title="Playback speed">1&times;</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
